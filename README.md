@@ -5,3 +5,8 @@ docker start kafka-kraft
 
 //IF file name is different than docker-compose.yaml
 docker compose -f docker-compose2.yaml up -d
+
+Note: When tearing down the stack later, include kafka-ui in your cleanup command: 
+docker stop kafka-ui schema-registry kafka 
+&& 
+docker rm kafka-ui schema-registry kafka && docker network rm kafka-net
